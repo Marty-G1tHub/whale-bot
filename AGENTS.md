@@ -2,6 +2,9 @@
 
 本文面向任意通过 GitHub MCP 或 `git clone` 取得本仓库的 Agent。先读完再改文件或提建议。所有时间均为 Asia/Shanghai（UTC+8），除非另有标注。
 
+**冷启动阅读路径（无记忆接手必须走完）：** [`AGENTS.md`](AGENTS.md)（本文件）→ [`docs/HANDOFF.md`](docs/HANDOFF.md)（完整交接与研究成果）→ [`docs/STATUS.md`](docs/STATUS.md)（时间线与现状）。不要只读本文件就启动服务或改业务代码。
+
+
 ## 1. 当前冻结状态
 
 - 自 **2026-11-05 13:33（Asia/Shanghai）** 起，项目整仓冻结。证据文件：仓库根目录 `FROZEN`。
@@ -105,4 +108,4 @@ Quant 与 Whale 的分工：Quant 只写告警候选到共享 fusion 产物；Wh
 - 每次提交前必须检查：暂存区没有 `secrets/`、`*.env`、数据库、日志、备份、图片与超大文件；对暂存文本再做脱敏扫描（Telegram token、API key、chat_id、个人邮箱、不必要的公网 IP）。
 - 本地迭代同样只在 `/workspace/whale-bot/` 内进行，遵守第 1–2 节红线。
 
-推荐阅读顺序：`AGENTS.md`（本文件）→ `docs/STATUS.md` → 根 `README.md` 与各模块 README → 需要时再看 `docs/SCHEMA.md`、`docs/OPS.md`（运维手册，须结合冻结状态阅读）。
+推荐阅读顺序：`AGENTS.md`（本文件）→ `docs/HANDOFF.md` → `docs/STATUS.md` → 根 `README.md` 与各模块 README → 需要时再看 `docs/SCHEMA.md`、`docs/OPS.md`（运维手册，须结合冻结状态阅读）。

@@ -6,11 +6,15 @@ Hyperliquid 大户持仓、清算价位与衍生品研究工具，并与 Quant �
 
 仓库路径（本机工作树）为 `/workspace/whale-bot/`。GitHub：`Marty-G1tHub/whale-bot`（private）。
 
-## 推荐阅读顺序
+## 冷启动阅读路径（新 Agent 从这里开始）
 
-1. [`AGENTS.md`](AGENTS.md) — 给 Agent 的红线、模块地图、仓外依赖、已知待办与迭代规范（请先读）
-2. [`docs/STATUS.md`](docs/STATUS.md) — 时间线与现状；`docs/PROCESSES.md` 只是 2026-10-29/30 的历史快照
-3. 各模块 README（见下表）以及需要时的 [`docs/SCHEMA.md`](docs/SCHEMA.md)、[`docs/OPS.md`](docs/OPS.md)
+若你是一个没有聊天记忆、只拿到本仓库的新 Agent，请按这个顺序读完再动手：
+
+1. [`AGENTS.md`](AGENTS.md) — 红线、冻结规则、模块地图、仓外依赖、迭代规范
+2. [`docs/HANDOFF.md`](docs/HANDOFF.md) — **零记忆完整交接**：已验证决策、踩坑避雷、全部研究报告摘要、未完成事项、同机/纯 clone 两种恢复清单
+3. [`docs/STATUS.md`](docs/STATUS.md) — 时间线与现状；[`docs/PROCESSES.md`](docs/PROCESSES.md) 只是 2026-10-29/30 的历史快照，切勿按它启动进程
+
+然后按需阅读各模块 README，以及 [`docs/SCHEMA.md`](docs/SCHEMA.md)、[`docs/OPS.md`](docs/OPS.md)。
 
 最高原则：不要编造数据。缺失就是缺失，不补 0、不插值。
 

@@ -1,6 +1,6 @@
 # STATUS.md — 项目时间线与现状
 
-所有时间均为 Asia/Shanghai（UTC+8），除非原文另有时区。
+所有时间均为 Asia/Shanghai（UTC+8），除非原文另有时区。完整交接与研究成果见 [`HANDOFF.md`](HANDOFF.md)；红线见 [`../AGENTS.md`](../AGENTS.md)。
 
 ## 现状（以本文件为准）
 
