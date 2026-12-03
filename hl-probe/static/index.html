@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>HL Probe · xyz 持仓雷达</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="mark"></span>HL Probe<em>xyz 持仓雷达</em></div>
+  <nav id="tabs">
+    <button data-t="main" class="on">持仓主视图</button><button data-t="chips">价位筹码</button>
+    <button data-t="fp">调仓足迹</button><button data-t="opt">加密期权</button><button data-t="cov">覆盖率</button>
+  </nav>
+  <div class="ctl" id="ctl">
+    <select id="coin"></select>
+    <select id="topn"><option>10</option><option>20</option><option selected>50</option><option>100</option><option>200</option></select>
+    <span class="hint" id="stamp"></span>
+  </div>
+</header>
+<main id="view"></main>
+<footer>数据: Hyperliquid 公共接口(clearinghouseState 采样) · Deribit + OKX 期权公共成交/OI · HL 主市场大户采样 · 覆盖率见「覆盖率」页, 所有统计均为已采样地址口径</footer>
+<script src="/static/views.js"></script>
+<script src="/static/app.js"></script>
+</body></html>

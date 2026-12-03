@@ -1,0 +1,8 @@
+research_advanced/preregistration.md: OK
+hl-unified/research/common.py: OK
+hl-unified/research/eval.py: OK
+hl-unified/research/rs_delever.py: OK
+hl-unified/research/rs_gamma.py: OK
+hl-unified/research/rs_markout.py: OK
+hl-unified/research/rs_volcard.py: OK
+hl-unified/research/ctl.sh: OK

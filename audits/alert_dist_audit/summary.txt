@@ -1,0 +1,57 @@
+
+## by type (all cited levels)
+flow                         n= 182 med|d|=  4.17%  xD= 1.41  x4h=  4.30  ≤1xD=0.42  hit4h=7/146  hit24h=23/117
+liq                          n= 179 med|d|=  2.93%  xD= 1.61  x4h=  5.14  ≤1xD=0.41  hit4h=12/167  hit24h=32/137
+digest                       n= 421 med|d|=  3.00%  xD= 2.01  x4h=  5.59  ≤1xD=0.35  hit4h=36/357  hit24h=43/225
+cascade                      n=  60 med|d|=  5.00%  xD= 3.90  x4h= 10.82  ≤1xD=0.00  hit4h=0/53  hit24h=0/33
+
+## nearest cited level per push/coin
+flow                         n=  31 med|d|=  0.93%  xD= 0.39  x4h=  1.13  ≤1xD=0.97  hit4h=5/25  hit24h=11/20
+liq                          n=  30 med|d|=  0.82%  xD= 0.46  x4h=  1.30  ≤1xD=0.83  hit4h=7/28  hit24h=13/23
+digest                       n=  52 med|d|=  0.30%  xD= 0.16  x4h=  0.50  ≤1xD=0.75  hit4h=23/44  hit24h=17/28
+cascade                      n=  34 med|d|=  4.50%  xD= 2.93  x4h=  9.60  ≤1xD=0.00  hit4h=0/29  hit24h=0/18
+
+## nearest LIQ-type level per push/coin (excl entry/chip)
+flow                         n=  31 med|d|=  1.00%  xD= 0.45  x4h=  1.20  ≤1xD=0.97  hit4h=4/25  hit24h=11/20
+liq                          n=  30 med|d|=  1.02%  xD= 0.53  x4h=  1.50  ≤1xD=0.83  hit4h=5/28  hit24h=16/23
+digest                       n=  52 med|d|=  1.16%  xD= 0.52  x4h=  1.65  ≤1xD=0.75  hit4h=10/44  hit24h=15/28
+cascade                      n=  34 med|d|=  4.50%  xD= 2.93  x4h=  9.60  ≤1xD=0.00  hit4h=0/29  hit24h=0/18
+
+## by type x label
+cascade:cascade_L1           n=  34 med|d|=  4.50%  xD= 2.93  x4h=  9.60  ≤1xD=0.00  hit4h=0/29  hit24h=0/18
+cascade:cascade_L2           n=  18 med|d|=  5.00%  xD= 4.12  x4h= 11.23  ≤1xD=0.00  hit4h=0/16  hit24h=0/8
+cascade:cascade_L3           n=   5 med|d|=  4.00%  xD= 4.10  x4h= 13.31  ≤1xD=0.00  hit4h=0/5  hit24h=0/4
+cascade:cascade_L4           n=   3 med|d|=  4.00%  xD= 4.10  x4h= 13.31  ≤1xD=0.00  hit4h=0/3  hit24h=0/3
+digest:LOB档位                 n=   7 med|d|=  4.25%  xD= 1.50  x4h=  4.73  ≤1xD=0.00  hit4h=0/7  hit24h=0/2
+digest:均价                    n= 104 med|d|=  2.90%  xD= 1.45  x4h=  4.57  ≤1xD=0.41  hit4h=9/88  hit24h=12/56
+digest:平均爆仓                  n= 102 med|d|= 24.87%  xD=11.30  x4h= 34.49  ≤1xD=0.00  hit4h=0/86  hit24h=0/55
+digest:最近爆仓                  n= 104 med|d|=  2.22%  xD= 1.12  x4h=  3.29  ≤1xD=0.48  hit4h=10/88  hit24h=18/56
+digest:筹码峰                   n= 104 med|d|=  2.50%  xD= 0.95  x4h=  3.00  ≤1xD=0.51  hit4h=17/88  hit24h=13/56
+flow:均价                      n=  61 med|d|=  2.63%  xD= 0.85  x4h=  2.70  ≤1xD=0.59  hit4h=3/49  hit24h=9/39
+flow:平均爆仓                    n=  62 med|d|= 24.06%  xD= 9.60  x4h= 26.68  ≤1xD=0.00  hit4h=0/50  hit24h=0/40
+flow:最近爆仓                    n=  59 med|d|=  1.81%  xD= 0.61  x4h=  1.87  ≤1xD=0.69  hit4h=4/47  hit24h=14/38
+liq:均价                       n=  59 med|d|=  2.17%  xD= 0.87  x4h=  2.40  ≤1xD=0.63  hit4h=7/55  hit24h=14/45
+liq:平均爆仓                     n=  60 med|d|= 22.47%  xD=10.62  x4h= 32.24  ≤1xD=0.00  hit4h=0/56  hit24h=0/46
+liq:最近爆仓                     n=  60 med|d|=  1.78%  xD= 0.81  x4h=  2.42  ≤1xD=0.60  hit4h=5/56  hit24h=18/46
+
+## by coin (all types)
+BTC                          n= 109 med|d|=  2.17%  xD= 1.03  x4h=  2.60  ≤1xD=0.50  hit4h=1/83  hit24h=12/56
+ETH                          n=  46 med|d|=  3.07%  xD= 0.85  x4h=  2.52  ≤1xD=0.54  hit4h=11/46  hit24h=17/34
+HYPE                         n=  36 med|d|= 17.56%  xD= 4.15  x4h=  9.92  ≤1xD=0.06  hit4h=0/36  hit24h=0/30
+ZEC                          n=  40 med|d|=  6.79%  xD= 0.77  x4h=  2.51  ≤1xD=0.60  hit4h=3/40  hit24h=4/40
+SP500                        n= 165 med|d|=  3.03%  xD= 3.10  x4h= 10.08  ≤1xD=0.21  hit4h=7/146  hit24h=12/97
+XYZ100                       n= 154 med|d|=  2.12%  xD= 1.18  x4h=  4.00  ≤1xD=0.48  hit4h=21/130  hit24h=36/86
+GOLD                         n= 124 med|d|=  3.50%  xD= 2.89  x4h=  7.57  ≤1xD=0.00  hit4h=0/108  hit24h=0/76
+CL                           n= 168 med|d|=  3.37%  xD= 1.06  x4h=  3.36  ≤1xD=0.49  hit4h=12/134  hit24h=17/93
+
+## by coin, nearest liq-type per push
+BTC                          n=  24 med|d|=  1.10%  xD= 0.52  x4h=  1.32  ≤1xD=0.67  hit4h=1/18  hit24h=6/12
+ETH                          n=   7 med|d|=  0.69%  xD= 0.19  x4h=  0.57  ≤1xD=1.00  hit4h=4/7  hit24h=5/5
+HYPE                         n=   7 med|d|=  5.00%  xD= 1.18  x4h=  2.83  ≤1xD=0.29  hit4h=0/7  hit24h=0/6
+ZEC                          n=   6 med|d|=  2.32%  xD= 0.26  x4h=  0.86  ≤1xD=1.00  hit4h=3/6  hit24h=3/6
+SP500                        n=  33 med|d|=  0.83%  xD= 0.85  x4h=  2.76  ≤1xD=0.55  hit4h=2/29  hit24h=9/19
+XYZ100                       n=  26 med|d|=  0.73%  xD= 0.41  x4h=  1.39  ≤1xD=0.81  hit4h=5/22  hit24h=12/13
+GOLD                         n=  20 med|d|=  2.69%  xD= 2.22  x4h=  5.82  ≤1xD=0.00  hit4h=0/18  hit24h=0/14
+CL                           n=  24 med|d|=  1.62%  xD= 0.51  x4h=  1.62  ≤1xD=1.00  hit4h=4/19  hit24h=7/14
+
+push/coin units: {'liq': 30, 'flow': 31, 'digest': 52, 'cascade': 34}

@@ -1,0 +1,32 @@
+{
+ "_说明": "live=false 为 dry-run(默认). 实推需 live=true 且启动参数 --live. max_age_s=as_of 最大年龄; id_cooldown_min=同 id 再推最小间隔(Quant 对持续条件每 >=15min 复述同一 id, 不设冷却会重复推).",
+ "live": false,
+ "max_age_s": 600,
+ "id_cooldown_min": 60,
+ "loop_seconds": 20,
+ "digest_lob_max_age_s": 600,
+ "lob_keep_h": 24,
+ "price_live": true,
+ "price": {
+  "cooldown_min": 30,
+  "merge_hold_s": 30,
+  "merge_window_s": 120,
+  "retry_s": 180,
+  "whale_window": "15m",
+  "flow_max_age_s": 180,
+  "whale_default_floor_usd": 100000,
+  "whale_floor_usd": {
+   "BTC": 1000000,
+   "ETH": 500000,
+   "SOL": 200000,
+   "HYPE": 200000,
+   "xyz:GOLD": 100000
+  },
+  "watch_keep_min": 240,
+  "watch_digest_max": 3
+ },
+ "reset_quiet_min": 35,
+ "reset_closer_x": 0.25,
+ "_说明_reset": "r4: cascade_risk 按 coin:side 推送后, 需连续 reset_quiet_min 分钟无候选, 或最近档前移 >= reset_closer_x 倍日波幅, 才重新武装(另有 id_cooldown_min 冷却)",
+ "_paused_note": "2026-10-30 Marty 暂停推送: 旧信号不再作为告警, 只记录(dry-run). 恢复需 Marty 同意 + 删除 /workspace/tg-push/PAUSED."
+}

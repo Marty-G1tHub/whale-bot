@@ -1,0 +1,9 @@
+# frozen 2026-10-30 CST; sha256sum -c 从 /workspace 运行
+81ecc0914d403e756e2cc9f6f4a3f792d763466c47b74588793cb253803bbe7b  research_advanced/preregistration.md
+89071aa22f7596608efae5a9e0c1b0f0c6d3fbaf4febfa4d61116c26564401f2  hl-unified/research/common.py
+4b75174e318d4467f843b4e6b7e0faaf9d6ba95a32d60c82c2a2107cb13ff14f  hl-unified/research/eval.py
+0be25e235b6f64c6ed4ab236bc8c3147320ec2e1a504ebcb4116d11f3114c2d7  hl-unified/research/rs_delever.py
+9e8be6f98618f453f9739427a17529f71cfb2056420d659567b440544e61d86d  hl-unified/research/rs_gamma.py
+97957d5f0d51b172a0bbfeb8799b0fd775d3594e8037b8822125acab5364e738  hl-unified/research/rs_markout.py
+f8fc94f0ab0c63ccbe8304954d2b2a729f67037139f0e56d1f5c1afde3a79eb8  hl-unified/research/rs_volcard.py
+d175511b86a9369097454b82b3522d156181732bd144bbba1ca02f1bcfc0af14  hl-unified/research/ctl.sh

@@ -1,0 +1,18 @@
+{
+ "_说明": "HL 共享限速器配置(热加载, 10s 内生效). budget=每通道 60s 滑动窗口 weight 上限; proc_caps=单进程 60s 上限(防止贪婪进程饿死 depth). 官方 REST 上限 1200/min/IP, 这里留 25% 余量. ws 通道=hlmain 的 WS post(官方未说明是否与 REST 共用, 单独记账). r5(10-29 21:3x): 实测 REST+WS post 叠加约1300/min 触发429, 新增 total=1000 合并上限(留17%余量).",
+ "budget": {
+  "rest": 900,
+  "ws": 900
+ },
+ "proc_caps": {
+  "collector": 560,
+  "depth": 160,
+  "rs_markout": 20
+ },
+ "burst_10s_factor": 1.5,
+ "cooldown_base_s": 5,
+ "cooldown_max_s": 60,
+ "bulk_reserve": 60,
+ "total": 1000,
+ "_说明_rs_markout": "10-30: research/rs_markout 只用 WS 订阅(4条 trades subscribe + 每50s 1条 ping), 每条按 ws 通道 weight 1 记账, 单进程上限 20/min; 不发任何 REST/WS post."
+}

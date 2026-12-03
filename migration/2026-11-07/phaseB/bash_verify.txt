@@ -1,0 +1,43 @@
+=== B0+B2 验证输出（2026-11-07） ===
+
+--- 7 个 bash 文件 bash -n ---
+OK tools/boot.sh
+OK tools/watchdog.sh
+OK tools/rebuild_venvs.sh
+OK research/ctl.sh
+OK quant/ctl.sh
+OK hl-probe/start_all.sh
+OK hl-probe/run_app.sh
+
+--- paths.py 常量后验（PYTHONPYCACHEPREFIX=migration/.../pycache） ---
+ROOT: /workspace/hl-unified
+SHARED: /workspace/shared
+HL_DB: /workspace/hl-unified/hl-probe/data/hl.db
+WHALE_DB: /workspace/hl-unified/hl-probe/data/whale.db
+TG_PUSH_PY: /workspace/hl-unified/tg-push/push_photo_tg.py
+ALL ASSERTS OK
+
+--- __pycache__ 位置后验 ---
+lib/__pycache__: No such file or directory  ← 已正确避让
+migration/2026-11-07/phaseB/pycache/: 包含 usr/ workspace/ 镜像
+
+--- bash walk-up 引导验证（从 tools/foo.sh source 派生） ---
+真实位置 /workspace/hl-unified/tools/foo.sh:
+  Whale_ROOT=/workspace/hl-unified
+  Whale_HL_PROBE=/workspace/hl-unified/hl-probe
+  Whale_PY=/workspace/hl-unified/.venv/bin/python
+  Whale_PROBE_PY=/workspace/hl-unified/hl-probe/.venv/bin/python
+  Whale_LIB=/workspace/hl-unified/lib
+  Whale_RUN=/workspace/hl-unified/run
+  Whale_RESEARCH=/workspace/hl-unified/research
+  Whale_QUANT=/workspace/hl-unified/quant
+  Whale_SHARED=/workspace/shared
+  Whale_TG_PUSH=/workspace/hl-unified/tg-push
+
+模拟搬迁到 /tmp/wtest/tools/foo.sh:
+  Whale_ROOT=/tmp/wtest
+  Whale_HL_PROBE=/tmp/wtest/hl-probe
+  Whale_SHARED=/workspace/shared  （env 优先）
+  ... 其余全部跟随 ROOT 派生
+
+证明：7 个 bash 脚本迁移后无需再改路径。

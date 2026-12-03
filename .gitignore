@@ -1,0 +1,79 @@
+# --- secrets and credentials ---
+tg-push/secrets/
+tg-push/state/
+**/secrets/
+*.env
+*.env.*
+hl-probe/ws_users.json
+**/addr_pool.json
+
+# --- virtualenvs and Python cache ---
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+
+# --- databases, datasets, logs, runtime locks ---
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.jsonl
+*.parquet
+*.csv
+*.log
+*.pid
+*.lock
+*.tmp
+*.bak*
+*.sha256ok
+
+# --- bulky / runtime data trees ---
+hl-probe/data/
+hl-probe/alerts_out/
+hl-probe/screens/
+hl-probe/levels_log/
+hl-probe/lb.json
+hl-probe/snaps.json
+research/data/
+quant/data/
+audits/**/candles.json
+audits/**/snaps*.json
+audits/**/samples/
+**/*.png
+**/*.jpg
+
+# --- run-state (approved inventory + explicit rules) ---
+run/*_state.json
+run/last_run.json
+migration/2026-11-07/rename/runtime-after-probe/
+
+# additional runtime state identified in the pre-migration inventory
+**/*_state.json
+hl-probe/last_run.json
+quant/run/price_move_candles.json
+quant/run/price_move_status.json
+
+# --- keep module index READMEs ---
+!data/README.md
+!quant/README.md
+!research/README.md
+!alerts/README.md
+!analysis/README.md
+!collect/README.md
+!dashboard/README.md
+!tests/README.md
+!tg-push/README.md
+
+# leftover runtime tmp (name is *.tmp<pid>, not *.tmp)
+*.tmp*
+
+# audit snapshot dumps (same class as candles.json; keep stage *config.json)
+audits/**/candles*.json
+audits/**/ocr.json
+audits/**/rows.json
+audits/**/levels.json
+audits/**/meta_book.json
+audits/**/walls.json
+audits/**/ranges.json
+audits/**/current.json

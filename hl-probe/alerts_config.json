@@ -1,0 +1,123 @@
+{
+ "_说明": "改完保存即可，alerts.py 每轮(loop_seconds)自动热加载，无需重启。金额单位 USD；oi_pct 为占该标的 OI(多空合计)的百分数。",
+ "enabled": true,
+ "loop_seconds": 60,
+ "push": {
+  "enabled": false,
+  "max_per_hour": 6,
+  "retry_backoff_min": 5,
+  "quota": {
+   "crypto": 2,
+   "xyz": 2,
+   "price": 2
+  },
+  "quota_borrow": true,
+  "_说明": "max_per_hour=总硬上限(与 fusion_alerts 共用); quota=各类别每小时配额(crypto=BTC/ETH/SOL/HYPE 主市场, xyz=HIP-3); quota_borrow=类别用满自己配额后可借用未被其他类别预留的名额; 定时快报计入总数但不占配额"
+ },
+ "watch": {
+  "mode": "list",
+  "top_n": 8,
+  "coins": [
+   "xyz:SP500",
+   "xyz:XYZ100",
+   "xyz:GOLD",
+   "xyz:CL"
+  ],
+  "exclude": [
+   "xyz:MU"
+  ]
+ },
+ "max_data_age_s": 300,
+ "flow": {
+  "enabled": true,
+  "cooldown_min": 45,
+  "top_n": 50,
+  "windows": {
+   "15m": {
+    "oi_pct": 0.15,
+    "min_usd": 400000
+   },
+   "1h": {
+    "oi_pct": 0.4,
+    "min_usd": 800000
+   }
+  }
+ },
+ "liq": {
+  "enabled": true,
+  "cooldown_min": 60,
+  "near_pct": 1.0,
+  "near_min_usd": 300000,
+  "band2_pct": 2.0,
+  "band2_oi_pct": 0.5,
+  "band2_min_usd": 1500000,
+  "band5_pct": 5.0,
+  "band5_oi_pct": 1.5,
+  "band5_min_usd": 5000000,
+  "chart_range_pct": 10.0,
+  "band_dedup": true,
+  "band_grow_pct": 50,
+  "band_reset_after_min": 60,
+  "near_x": 0.5,
+  "band_x": 1.0,
+  "_说明_r4": "r4(2026-10-29): 触发带按日波幅(dr=近14日HL日内(高-低)%中位数)缩放: near=单笔≥near_min_usd 清算价在 near_x×dr 内; band=band_x×dr 内累计≥max(OI×band2_oi_pct, band2_min_usd); >1x dr 永不触发。near_pct/band2_pct/band5_* 为旧口径, r4 不再使用。band_reset_after_min 由15→60 (回放: 48h 推送 77→44, 命中率持平)。按日波幅缩放为自研设计, 非行业标准。"
+ },
+ "options": {
+  "enabled": true,
+  "cooldown_min": 30,
+  "merge_window_s": 60,
+  "default": {
+   "block_usd": 250000,
+   "net15m_usd": 400000
+  },
+  "per_ccy": {
+   "BTC": {
+    "block_usd": 300000,
+    "net15m_usd": 500000
+   },
+   "ETH": {
+    "block_usd": 150000,
+    "net15m_usd": 250000
+   },
+   "SOL": {
+    "block_usd": 50000,
+    "net15m_usd": 100000
+   },
+   "XAU": {
+    "block_usd": 50000,
+    "net15m_usd": 100000
+   }
+  }
+ },
+ "digest": {
+  "enabled": true,
+  "interval_hours": 4,
+  "coins": [
+   "xyz:SP500",
+   "xyz:XYZ100",
+   "xyz:GOLD",
+   "xyz:CL"
+  ],
+  "top_n": 50,
+  "crypto_coins": [
+   "BTC",
+   "ETH",
+   "HYPE",
+   "ZEC"
+  ]
+ },
+ "cleanup_days": 2,
+ "crypto": {
+  "enabled": true,
+  "coins": [
+   "BTC",
+   "ETH",
+   "HYPE",
+   "ZEC"
+  ],
+  "max_cov_age_s": 900,
+  "max_poll_age_s": 600,
+  "_说明": "加密主市场(whale.db)沿用 flow/liq/digest 同一套阈值; 新鲜度闸门: 标记价<=max_data_age_s, 覆盖率快照<=max_cov_age_s, hlmain 心跳<=180s, 持仓轮询<=max_poll_age_s, 任一不满足整币跳过"
+ },
+ "_paused_note": "2026-10-30 Marty 暂停推送: 旧信号不再作为告警, 只记录(dry-run). 恢复需 Marty 同意 + 删除 /workspace/tg-push/PAUSED."
+}

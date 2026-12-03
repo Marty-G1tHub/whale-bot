@@ -1,0 +1,41 @@
+# r4 replay — 最近 48h（10-27 18:07 → 10-29 18:07 CST）
+
+## (b) 清算逼近触发 — 当前持仓快照静态回放(持仓固定，5m 收盘价逐根)
+xyz:SP500    dr=0.98%  old pushes=  2 hit4h=0/2 (0%) hit24h=0/2 (0%) | new pushes= 19 hit4h=0/16 (0%) hit24h=0/3 (0%)
+xyz:XYZ100   dr=1.80%  old pushes=  3 hit4h=0/3 (0%) hit24h=0/3 (0%) | new pushes=  8 hit4h=2/8 (25%) hit24h=2/5 (40%)
+xyz:GOLD     dr=1.21%  old pushes=  6 hit4h=0/3 (0%) hit24h=0/3 (0%) | new pushes=  1 hit4h=0/1 (0%) hit24h=0/1 (0%)
+xyz:CL       dr=3.17%  old pushes=  8 hit4h=0/8 (0%) hit24h=0/3 (0%) | new pushes=  9 hit4h=0/8 (0%) hit24h=0/5 (0%)
+BTC          dr=2.12%  old pushes=  3 hit4h=0/3 (0%) hit24h=0/2 (0%) | new pushes= 17 hit4h=9/16 (56%) hit24h=5/7 (71%)
+ETH          dr=3.60%  old pushes=  9 hit4h=2/6 (33%) hit24h=2/3 (67%) | new pushes= 12 hit4h=2/12 (17%) hit24h=1/5 (20%)
+HYPE         dr=4.23%  old pushes=  0 hit4h=0/0 hit24h=0/0 | new pushes=  3 hit4h=0/3 (0%) hit24h=0/1 (0%)
+ZEC          dr=8.83%  old pushes= 11 hit4h=7/11 (64%) hit24h=6/6 (100%) | new pushes=  8 hit4h=2/6 (33%) hit24h=3/3 (100%)
+TOTAL old: pushes=42  ref level ≤1x share=37/42  hit4h=9/36 (25%)  hit24h=8/22 (36%)
+TOTAL new: pushes=77  ref level ≤1x share=77/77  hit4h=15/70 (21%)  hit24h=11/30 (37%)
+
+## (c) 连环清算压力(cascade_risk) — alerts.jsonl 实际候选按新规则重放
+候选行 1107；旧规则(按 id 60min 冷却，未计配额)推送 88，关键位 ≤1x 占比 1/88，hit4h=1/74 (1%) hit24h=1/39 (3%)
+新规则：1x 内候选行 138；推送 12（high 因深度非 exact 降级 1 次）；hit4h=1/10 (10%) hit24h=1/7 (14%)
+    xyz:SP500 10-27 19:32 x=1.02 possible False False
+    ZEC 10-27 20:37 x=0.06 possible True True
+    xyz:SP500 10-28 00:29 x=0.51 possible False False
+    xyz:SP500 10-28 02:30 x=1.02 possible False False
+    xyz:SP500 10-28 03:39 x=0.51 possible False False
+    xyz:SP500 10-28 07:16 x=1.02 possible False False
+    xyz:SP500 10-28 08:22 x=1.02 possible False False
+    xyz:CL 10-29 10:00 x=0.79 possible False None
+    xyz:CL 10-29 11:47 x=0.47 possible False None
+    xyz:CL 10-29 13:31 x=0.63 possible False None
+    xyz:CL 10-29 15:27 x=0.79 possible None None
+    xyz:CL 10-29 17:05 x=0.79 possible None None
+按币: {'BTC': 11, 'xyz:SP500': 39, 'ZEC': 1, 'xyz:GOLD': 12, 'HYPE': 4, 'xyz:XYZ100': 11, 'xyz:CL': 9, 'ETH': 1} → {'xyz:SP500': 6, 'ZEC': 1, 'xyz:CL': 5}
+
+## (d) 当前快照：卡片上价位 ≤1x 日波幅 的占比（旧渲染 vs 新渲染）
+xyz:SP500    old: 2/6 ≤1x (x=0.8, 1.0, 3.2, 3.2, 11.1, 25.7) | new: 2 levels, max x=0.99
+xyz:XYZ100   old: 4/6 ≤1x (x=0.0, 0.4, 0.5, 0.8, 10.2, 21.5) | new: 2 levels, max x=0.78
+xyz:GOLD     old: 0/6 ≤1x (x=2.2, 2.3, 2.7, 3.1, 13.0, 23.9) | new: 1 levels, max x=0.76
+xyz:CL       old: 3/6 ≤1x (x=0.6, 0.6, 0.8, 1.3, 3.8, 10.1) | new: 2 levels, max x=0.79
+BTC          old: 4/6 ≤1x (x=0.4, 0.4, 0.7, 0.8, 9.3, 9.6) | new: 3 levels, max x=0.67
+ETH          old: 3/6 ≤1x (x=0.1, 0.3, 0.4, 1.1, 6.5, 7.8) | new: 3 levels, max x=0.85
+HYPE         old: 0/6 ≤1x (x=1.3, 3.1, 4.9, 5.3, 6.1, 8.3) | new: 3 levels, max x=0.97
+ZEC          old: 4/6 ≤1x (x=0.2, 0.4, 0.9, 0.9, 2.3, 4.1) | new: 2 levels, max x=0.94
+TOTAL old 20/48 ≤1x (42%); new 18/18 ≤1x (100%，>1x 只给合计)
